@@ -43,25 +43,7 @@ int main() {
 		refresh();
 
 		int key = getch();
-		switch (key) {
-			case 'q': game_over = true; break;
-			case 'w':
-			case KEY_UP:
-				if (snake.direction != DOWN) snake.direction = UP;
-				break;
-			case 'a':
-			case KEY_LEFT:
-				if (snake.direction != RIGHT) snake.direction = LEFT;
-				break;
-			case 's': 
-			case KEY_DOWN:
-				if (snake.direction != UP) snake.direction = DOWN;
-				break;
-			case 'd':
-			case KEY_RIGHT:
-				if (snake.direction != LEFT) snake.direction = RIGHT;
-				break;
-		}
+		change_snake_direction(&snake, key);
 		
 		move_snake(&board, &snake, &fruit);
 

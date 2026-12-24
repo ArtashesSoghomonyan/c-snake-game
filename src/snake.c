@@ -1,3 +1,4 @@
+#include <ncurses.h>
 #include <stdlib.h>
 
 #include "board.h"
@@ -56,5 +57,26 @@ void draw_snake(Board *board, Snake *snake) {
 	for (int i = 0; i < snake->length; ++i) {
 		Point p = snake->body[i];
 		board->map[p.y][p.x] = (i == 0) ? '@' : 'o';
+	}
+}
+
+void change_snake_direction(Snake *snake, int key) {
+	switch (key) {
+		case 'w':
+		case KEY_UP:
+			if (snake->direction != DOWN) snake->direction = UP;
+			break;
+		case 'a':
+		case KEY_LEFT:
+			if (snake->direction != RIGHT) snake->direction = LEFT;
+			break;
+		case 's': 
+		case KEY_DOWN:
+			if (snake->direction != UP) snake->direction = DOWN;
+			break;
+		case 'd':
+		case KEY_RIGHT:
+			if (snake->direction != LEFT) snake->direction = RIGHT;
+			break;
 	}
 }

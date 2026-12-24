@@ -23,5 +23,6 @@ Snake create_snake(Board *board);
 void drop_snake(Snake *snake);
 void move_snake(Board *board, Snake *snake, Fruit *fruit);
 void draw_snake(Board *board, Snake *snake);
+void change_snake_direction(Snake *snake, int key);
 
 #endif
