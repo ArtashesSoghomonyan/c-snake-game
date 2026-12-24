@@ -1,58 +1,31 @@
 #include <ncurses.h>
 #include <stdlib.h>
-#include <unistd.h>
 #include <time.h>
 
-#include "src/board.h"
-#include "src/fruit.h"
-#include "src/snake.h"
-
-typedef enum {
-	Menu,
-	Game,
-	GameOver,
-} GameState;
-
-void cleanup(Board *board, Snake *snake) {
-	drop_snake(snake);
-	drop_board(board);
-	endwin();
-}
+#include "src/game.h"
+#include "src/game_over.h"
+#include "src/menu.h"
+#include "src/play.h"
 
 int main() {
-	Board board = create_board(20, 10);
-	Snake snake = create_snake(&board);
-	Fruit fruit = create_fruit(&board, &snake);
-	bool game_over = false;
+	Game game = {MENU, {}, 1, 10, 20, 0, false};
 
 	srand(time(NULL));
 	initscr();
 	keypad(stdscr, TRUE);
 	noecho();
-	timeout(300);
 
-	while (true) {
-		clear();
-
-		if (game_over)
-			break;
-
-		clear_board(&board);
-		draw_snake(&board, &snake);
-		draw_fruit(&board, &fruit);
-		char *str = board_as_str(&board);
-		if (!str)
-			break;
-		printw("%s", str);
-		free(str);
-		refresh();
-
-		int key = getch();
-		change_snake_direction(&snake, key);
-		move_snake(&board, &snake, &fruit);
-		if (snake_died(&board, &snake))
-			game_over = true;
+	while (game.state != EXIT) {
+		switch (game.state) {
+			case MENU: menu(&game); break;
+			case PLAYING: play(&game); break;
+			case SCORES: ; break;
+			case PREFERENCES: ; break;
+			case GAME_OVER: game_over(&game); break;
+			default: break;
+		}
 	}
-	cleanup(&board, &snake);
+	
+	endwin();
 	return 0;
 }

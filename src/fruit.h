@@ -1,8 +1,10 @@
 #ifndef FRUIT_H
 #define FRUIT_H
 
+#include <stdbool.h>
 #include "board.h"
-#include "snake.h"
+
+typedef struct Snake Snake;
 
 typedef Point Fruit;
 

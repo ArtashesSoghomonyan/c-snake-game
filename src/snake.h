@@ -11,13 +11,11 @@ typedef enum {
 	RIGHT,
 } Direction;
 
-typedef struct {
+struct Snake {
 	Point *body;
 	int length;
 	Direction direction;
-} Snake;
-
-typedef Point Fruit;
+};
 
 Snake create_snake(Board *board);
 void drop_snake(Snake *snake);
