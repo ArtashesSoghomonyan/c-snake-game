@@ -14,7 +14,7 @@ void play(Game *game) {
     Board board = create_board(game->board_height, game->board_width);
 	Snake snake = create_snake(&board);
 	Fruit fruit = create_fruit(&board, &snake);
-    timeout(300);
+    timeout(770 - (game->speed * 70));
 
 	while (game->state == PLAYING) {
 		clear();

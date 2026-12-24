@@ -6,9 +6,10 @@
 #include "src/game_over.h"
 #include "src/menu.h"
 #include "src/play.h"
+#include "src/preferences.h"
 
 int main() {
-	Game game = {MENU, {}, 1, 10, 20, 0, false};
+	Game game = {MENU, {}, 4, 10, 20, 0, false};
 
 	srand(time(NULL));
 	initscr();
@@ -20,7 +21,7 @@ int main() {
 			case MENU: menu(&game); break;
 			case PLAYING: play(&game); break;
 			case SCORES: ; break;
-			case PREFERENCES: ; break;
+			case PREFERENCES: preferences(&game); break;
 			case GAME_OVER: game_over(&game); break;
 			default: break;
 		}
