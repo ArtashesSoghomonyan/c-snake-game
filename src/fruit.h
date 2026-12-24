@@ -1,7 +1,6 @@
 #ifndef FRUIT_H
 #define FRUIT_H
 
-#include <stdbool.h>
 #include "board.h"
 #include "snake.h"
 

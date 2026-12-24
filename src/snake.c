@@ -47,6 +47,7 @@ void move_snake(Board *board, Snake *snake, Fruit *fruit) {
 	}
 
 	if (snake->body[0].x == fruit->x && snake->body[0].y == fruit->y) {
+		beep();
 		snake->length++;
 		snake->body[snake->length - 1] = old_tail;
 		*fruit = create_fruit(board, snake);
@@ -79,4 +80,19 @@ void change_snake_direction(Snake *snake, int key) {
 			if (snake->direction != LEFT) snake->direction = RIGHT;
 			break;
 	}
+}
+
+bool snake_died(Board *board, Snake *snake) {
+	Point head = snake->body[0];
+
+	// Checking if head hit the wall
+	if (head.x < 0 || head.x >= board->width ||
+		head.y < 0 || head.y >= board->height)
+		return true;
+	// Checking if head hit the snake
+	for (int i = snake->length - 1; i > 0; --i) {
+		if (snake->body[i].x == head.x && snake->body[i].y == head.y)
+			return true;
+	}
+	return false;
 }

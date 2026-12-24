@@ -1,5 +1,4 @@
 #include <ncurses.h>
-#include <stdbool.h>
 #include <stdlib.h>
 #include <unistd.h>
 #include <time.h>
@@ -7,6 +6,12 @@
 #include "src/board.h"
 #include "src/fruit.h"
 #include "src/snake.h"
+
+typedef enum {
+	Menu,
+	Game,
+	GameOver,
+} GameState;
 
 void cleanup(Board *board, Snake *snake) {
 	drop_snake(snake);
@@ -44,20 +49,9 @@ int main() {
 
 		int key = getch();
 		change_snake_direction(&snake, key);
-		
 		move_snake(&board, &snake, &fruit);
-
-		Point head = snake.body[0];
-
-		// Checking if head hit the wall
-		if (head.x < 0 || head.x >= board.width ||
-			head.y < 0 || head.y >= board.height)
+		if (snake_died(&board, &snake))
 			game_over = true;
-		// Checking if head hit the snake
-		for (int i = snake.length - 1; i > 0; --i) {
-			if (snake.body[i].x == head.x && snake.body[i].y == head.y)
-				game_over = true;
-		}
 	}
 	cleanup(&board, &snake);
 	return 0;
