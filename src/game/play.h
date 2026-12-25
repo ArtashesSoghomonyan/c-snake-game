@@ -2,7 +2,7 @@
 #define PLAY_H
 
 #include "board.h"
-#include "game.h"
+#include "../game.h"
 #include "snake.h"
 
 void play(Game *game);

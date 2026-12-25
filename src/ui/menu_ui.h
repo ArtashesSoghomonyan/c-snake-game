@@ -1,7 +1,7 @@
 #ifndef MENU_UI_H
 #define MENU_UI_H
 
-#include "game.h"
+#include "../game.h"
 
 typedef enum {
     OPTION_ACTION,

@@ -3,10 +3,10 @@
 #include <time.h>
 
 #include "src/game.h"
-#include "src/game_over.h"
-#include "src/menu.h"
-#include "src/play.h"
-#include "src/preferences.h"
+#include "src/ui/game_over.h"
+#include "src/ui/menu.h"
+#include "src/game/play.h"
+#include "src/ui/preferences.h"
 
 int main() {
 	Game game = {MENU, {}, 4, 10, 20, 0, false};
